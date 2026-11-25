@@ -17,5 +17,7 @@
  */
 void inline mass(const Vec3d &AB, const Vec3d &AC, double *__restrict M)
 {
-	/* Your implementation goes here ! */
+	double area = norm(cross(AB, AC));
+	M[0] = area / 12;  /* diagonal */
+	M[1] = area / 24;  /* non diagonal */
 }

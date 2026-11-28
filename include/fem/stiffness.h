@@ -23,5 +23,22 @@
  */
 void inline stiffness(const Vec3d &AB, const Vec3d &AC, double *__restrict S)
 {
-	/* Your implementation goes here */
+	Vec3d w = cross(AB, AC);
+
+	double area = 0.5 * norm(w);
+	double inv_4_area = 1.0 / (4.0 * area);
+
+	Vec3d CB = AB - AC;
+
+	double ab2 = norm2(AB);
+	double ac2 = norm2(AC);
+	double cb2 = norm2(CB);
+
+	*S = cb2 * inv_4_area;
+	*(S + 1) = ac2 * inv_4_area;
+	*(S + 2) = ab2 * inv_4_area;
+
+	*(S + 3) = dot(AC, CB) * inv_4_area;
+	*(S + 4) = dot(AC, -AB) * inv_4_area;
+	*(S + 5) = dot(-AB, CB) * inv_4_area;
 }

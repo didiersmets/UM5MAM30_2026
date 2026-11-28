@@ -15,7 +15,14 @@
  *
  * Hiden for now.
  */
+// M is an array with 2 elements, the first one is the diagonal part of the matrix,
+// the second one is the off_diag part of the matrix
 void inline mass(const Vec3d &AB, const Vec3d &AC, double *__restrict M)
 {
-	/* Your implementation goes here ! */
+	Vec3d w = cross(AB, AC);
+
+	double area = 0.5 * norm(w);
+
+	*M = (1.0 / 6) * area;
+	*(M + 1) = (1.0 / 12) * area;
 }

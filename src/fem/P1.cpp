@@ -12,14 +12,68 @@
 #include "mesh.h"
 #include "sparse_matrix.h"
 #include "stiffness.h"
+#include <algorithm>
 
 /* CSRMatrix variants */
+
+static bool find(uint32_t x, uint32_t *start, size_t count)
+{
+	for (size_t i = 0; i < count; ++i) {
+		if (start[i] == x)
+			return true;
+	}
+	return false;
+}
 
 void build_P1_CSRPattern(const Mesh &m, CSRPattern &P)
 {
 	/* Your implementation goes here.
 	 * Use a VTAdjacency structure (see include/matrix/adjacency.h)
 	 */
+	 VTAdjacency adj(m);
+
+	 uint32_t vtx_count = m.vertex_count();
+	 P.symmetric = true;
+	 P.rows = P.cols = vtx_count;
+
+	 P.row_start.resize(vtx_count + 1);
+
+	 P.col.resize(3 * m.triangle_count() + vtx_count);
+
+	 size_t nnz = 0;
+
+	 for(size_t a = 0; a < vtx_count; ++a){
+		P.row_start[a] = nnz;
+		uint32_t *start = &P.col[nnz];
+		size_t nnz_loc = 0;
+		uint32_t k_start = adj.offset[a];
+		uint32_t k_stop = k_start + adj.degree[a];
+
+		for(size_t k = k_start; k < k_stop; ++k){
+			uint32_t neigh_b = adj.vtri[k].next;
+			uint32_t neigh_c = adj.vtri[k].prev;
+			if(neigh_b < a && !find(neigh_b, start, nnz_loc)){
+				P.col[nnz++] = neigh_b;
+				nnz_loc++;
+			}
+			if(neigh_c < a && !find(neigh_c, start, nnz_loc)){
+				P.col[nnz++] = neigh_c;
+				nnz_loc++;
+			}
+			
+		}
+		P.col[nnz++] = a;
+
+	}
+	P.row_start[vtx_count] = nnz;
+	P.col.resize(nnz);
+	P.col.shrink_to_fit();
+
+	for(size_t a = 0; a < vtx_count; ++a){
+		uint32_t *start = &P.col[P.row_start[a]];
+		size_t count = P.row_start[a + 1] - P.row_start[a];
+		std::sort(start, start + count);
+	 }
 }
 
 void build_P1_mass_matrix(const Mesh &m, const CSRPattern &P, CSRMatrix &M)

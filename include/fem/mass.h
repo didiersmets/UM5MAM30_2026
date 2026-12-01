@@ -17,5 +17,7 @@
  */
 void inline mass(const Vec3d &AB, const Vec3d &AC, double *__restrict M)
 {
-	/* Your implementation goes here ! */
+	double C = norm(cross(AB, AC));
+	M[0] = C*1/12; //diagonal coefficient 
+	M[1] = C*1/24; //side coefficient
 }

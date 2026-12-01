@@ -21,7 +21,26 @@
  * Hiden for now.
  *
  */
-void inline stiffness(const Vec3d &AB, const Vec3d &AC, double *__restrict S)
-{
-	/* Your implementation goes here */
+
+namespace version2 {
+    void inline stiffness(const Vec3d &AB, const Vec3d &AC,
+                          double *__restrict S)
+    {
+        // S is shaped like :
+        // [ S_0 S_3 S_4 ]
+        // [ S_3 S_1 S_5 ]
+        // [ S_4 S_5 S_2 ]
+
+        Vec3d BC = AC - AB;
+
+        double A = 2.0 * norm(cross(-AC, AB));
+
+        S[0] = norm2(BC) / A;
+        S[1] = norm2(AC) / A;
+        S[2] = norm2(AB) / A;
+        S[3] = dot(AC, -BC) / A;
+        S[4] = dot(-AC, AB) / A;
+        S[5] = dot(AB, BC) / A;
+    }
+
 }

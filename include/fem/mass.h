@@ -17,5 +17,15 @@
  */
 void inline mass(const Vec3d &AB, const Vec3d &AC, double *__restrict M)
 {
-	/* Your implementation goes here ! */
+    //计算三角形面积
+    //Compute the area of the triangle
+    double area = 0.5 * norm(cross(AB, AC));
+
+    //计算对角元素
+    //diagonal coefficient
+    M[0] = area / 6.0;
+
+    //计算非对角元素
+    //off-diagonal coefficient
+    M[1] = area / 12.0;
 }

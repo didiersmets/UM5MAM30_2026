@@ -10,8 +10,7 @@
 
 #include "sys_utils.h"
 
-template <typename T>
-struct TArray {
+template <typename T> struct TArray {
 	/**
 	 * Members
 	 */
@@ -37,18 +36,25 @@ struct TArray {
 };
 
 template <typename T>
-TArray<T>::TArray() : size{0}, capacity{0}, data{nullptr}
+TArray<T>::TArray()
+	: size{ 0 }
+	, capacity{ 0 }
+	, data{ nullptr }
 {
 }
 
 template <typename T>
-TArray<T>::TArray(size_t size) : size{size}, capacity{size}
+TArray<T>::TArray(size_t size)
+	: size{ size }
+	, capacity{ size }
 {
 	data = static_cast<T *>(safe_malloc(size * sizeof(T)));
 };
 
 template <typename T>
-TArray<T>::TArray(size_t size, T val) : size{size}, capacity{size}
+TArray<T>::TArray(size_t size, T val)
+	: size{ size }
+	, capacity{ size }
 {
 	data = static_cast<T *>(safe_malloc(size * sizeof(T)));
 	for (size_t i = 0; i < size; ++i) {
@@ -56,8 +62,7 @@ TArray<T>::TArray(size_t size, T val) : size{size}, capacity{size}
 	}
 };
 
-template <typename T>
-inline TArray<T>::~TArray()
+template <typename T> inline TArray<T>::~TArray()
 {
 	size = 0;
 	capacity = 0;
@@ -65,33 +70,29 @@ inline TArray<T>::~TArray()
 	data = nullptr;
 }
 
-template <typename T>
-inline T &TArray<T>::operator[](size_t i)
+template <typename T> inline T &TArray<T>::operator[](size_t i)
 {
 	assert(i < size);
 	return (data[i]);
 }
 
-template <typename T>
-inline const T &TArray<T>::operator[](size_t i) const
+template <typename T> inline const T &TArray<T>::operator[](size_t i) const
 {
 	assert(i < size);
 	return (data[i]);
 }
 
-template <typename T>
-inline void TArray<T>::push_back(const T &t)
+template <typename T> inline void TArray<T>::push_back(const T &t)
 {
 	if (size >= capacity) {
 		capacity = capacity ? 2 * capacity : 1;
-		data =
-		    static_cast<T *>(safe_realloc(data, capacity * sizeof(T)));
+		data = static_cast<T *>(
+			safe_realloc(data, capacity * sizeof(T)));
 	}
 	data[size++] = t;
 }
 
-template <typename T>
-void TArray<T>::resize(size_t size)
+template <typename T> void TArray<T>::resize(size_t size)
 {
 	if (size > capacity) {
 		data = static_cast<T *>(safe_realloc(data, size * sizeof(T)));
@@ -100,18 +101,16 @@ void TArray<T>::resize(size_t size)
 	this->size = size;
 }
 
-template <typename T>
-void TArray<T>::reserve(size_t capacity)
+template <typename T> void TArray<T>::reserve(size_t capacity)
 {
 	if (capacity > this->capacity) {
-		data =
-		    static_cast<T *>(safe_realloc(data, capacity * sizeof(T)));
+		data = static_cast<T *>(
+			safe_realloc(data, capacity * sizeof(T)));
 		this->capacity = capacity;
 	}
 }
 
-template <typename T>
-void TArray<T>::shrink_to_fit()
+template <typename T> void TArray<T>::shrink_to_fit()
 {
 	if (capacity > size) {
 		data = static_cast<T *>(safe_realloc(data, size * sizeof(T)));
@@ -119,8 +118,7 @@ void TArray<T>::shrink_to_fit()
 	}
 }
 
-template <typename T>
-inline void TArray<T>::clear()
+template <typename T> inline void TArray<T>::clear()
 {
 	size = 0;
 }

@@ -2,6 +2,7 @@
 
 #include "vec3.h"
 
+
 /* Given a triangle ABC, computes the (symmetric) 3x3 mass M s.t.
  *
  *   M_{ij} := \int_{ABC} \phi_i \phi_j
@@ -18,4 +19,8 @@
 void inline mass(const Vec3d &AB, const Vec3d &AC, double *__restrict M)
 {
 	/* Your implementation goes here ! */
+	double area=norm(cross(AB,AC))/2;
+	M[0]=area/6;
+	M[1]=area/12;
+	}
 }

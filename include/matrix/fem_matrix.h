@@ -20,4 +20,4 @@ struct FEMatrix : public Matrix {
 		 double *__restrict y) const override final;
 	double sum() const override final;
 };
-
+ 

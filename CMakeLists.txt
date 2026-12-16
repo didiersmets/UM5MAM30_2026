@@ -27,21 +27,39 @@ add_library(nanofem
 	#        The files mass.h and stiffness.h are specific since they are
 	#        header files, you should complete (or copy them from solutions)
 	#        before building the project.
-	src/fem/P1.cpp
+
+	# src/fem/P1.cpp
+	# src/fem/poisson.cpp
+	# src/fem/navier_stokes.cpp
+	# src/linalg/conjugate_gradient.cpp
+	# src/linalg/cholesky.cpp
+	# src/matrix/fem_matrix.cpp
+	# src/matrix/sparse_matrix.cpp
+	# #src/matrix/spy.cpp
+	# src/mesh/adjacency.cpp
+	# src/mesh/cube.cpp
+	# src/mesh/cube2.cpp
+	# src/mesh/sphere.cpp
+	# src/mesh/duplicate_verts.cpp
+	# src/mesh/mesh_io.cpp
+	# src/mesh/mesh_bounds.cpp
+
+	solutions/src/fem/P1.cpp
 	src/fem/poisson.cpp
-	src/fem/navier_stokes.cpp
-	src/linalg/conjugate_gradient.cpp
+	solutions/src/fem/navier_stokes.cpp
+	solutions/src/linalg/conjugate_gradient.cpp
 	#src/linalg/cholesky.cpp
 	src/matrix/fem_matrix.cpp
-	src/matrix/sparse_matrix.cpp
+	solutions/src/matrix/sparse_matrix.cpp
 	#src/matrix/spy.cpp
-	src/mesh/adjacency.cpp
-	src/mesh/cube.cpp
-	src/mesh/cube2.cpp
-	src/mesh/sphere.cpp
-	src/mesh/duplicate_verts.cpp
+	solutions/src/mesh/adjacency.cpp
+	solutions/src/mesh/cube.cpp
+	#solutions/src/mesh/cube2.cpp
+	solutions/src/mesh/sphere.cpp
+	solutions/src/mesh/duplicate_verts.cpp
 	src/mesh/mesh_io.cpp
 	src/mesh/mesh_bounds.cpp
+
 )
 target_include_directories(nanofem PUBLIC 
 	include/common 
@@ -146,3 +164,21 @@ target_include_directories(tiny_expr PUBLIC
 
 add_subdirectory(extern/glfw)
 
+add_executable(mass_test
+    tests/mass_test.cpp
+)
+
+
+target_include_directories(mass_test PRIVATE
+    include/common
+    include/fem
+)
+
+add_executable(stiffness_test
+    tests/stiffness_test.cpp
+)
+
+target_include_directories(stiffness_test PRIVATE
+    include/common
+    include/fem
+)

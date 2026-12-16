@@ -17,7 +17,7 @@
  */
 void inline mass(const Vec3d &AB, const Vec3d &AC, double *__restrict M)
 {
-	double areaABC = 1/2 * norm(cross(AB, AC));
+	double areaABC = 0.5 * norm(cross(AB, AC));   //1/2 doesnt work!!
 	M[0] = areaABC * 1/6;
 	M[1] = areaABC * 1/12;
 }

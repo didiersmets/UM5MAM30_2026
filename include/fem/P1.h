@@ -12,3 +12,5 @@ void build_P1_stiffness_matrix(const Mesh &m, const CSRPattern &P,
 /* FEM matrix variants */
 void build_P1_mass_matrix(const Mesh &m, FEMatrix &M);
 void build_P1_stiffness_matrix(const Mesh &m, FEMatrix &S);
+
+

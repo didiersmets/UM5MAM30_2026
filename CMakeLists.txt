@@ -170,6 +170,8 @@ add_executable(mass_test
 
 
 target_include_directories(mass_test PRIVATE
+	# solutions/include/common
+    # solutions/include/fem
     include/common
     include/fem
 )

@@ -32,7 +32,7 @@
  *            lists 3 vertices so the total sum of the degrees is 3 times as
  *            much as the number of vertices]. The VTri structs (as explained 
  *            above) related to vertex k are found in the vtri array at
- *            positions j such that offset[k] <= j < offser[k] + degree[k].
+ *            positions j such that offset[k] <= j < offset[k] + degree[k].
  *
  *****************************************************************************/
 
@@ -45,6 +45,6 @@ struct VTAdjacency {
 	TArray<uint32_t> degree;
 	TArray<uint32_t> offset;
 	TArray<VTri> vtri;
-	/* The constructor that you need to implement in src/adjacency.cpp */
+	/* The constructor that you need to implement in src/adjacency.cpp */  //ich glaub src/mesh/adjacency
 	VTAdjacency(const Mesh &m);
 };

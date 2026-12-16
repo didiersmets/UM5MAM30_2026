@@ -25,7 +25,6 @@
 void inline stiffness(const Vec3d &AB, const Vec3d &AC,double *__restrict S)
 {
     //计算三角形面积
-    //Compute the area of the triangle
     double area = 0.5 * norm(cross(AB, AC));
 
     //计算向量的内积
@@ -38,7 +37,6 @@ void inline stiffness(const Vec3d &AB, const Vec3d &AC,double *__restrict S)
     //Compute the common factor
     double factor = 1.0 / (4.0 * area);
 
-    //计算对角元素
     //Diagonal coefficients
     S[0] = (a + b - 2.0 * c) * factor;
     S[1] = b * factor;

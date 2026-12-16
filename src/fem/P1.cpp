@@ -13,13 +13,40 @@
 #include "sparse_matrix.h"
 #include "stiffness.h"
 
-/* CSRMatrix variants */
+/* CSRMatrix variants 
+struct CSRPattern {
+	bool symmetric;
+	size_t rows;
+	size_t cols;
+	size_t nnz;
+	/* Non zero entries on line i (0 <= i < rows)
+	 * are stored at indices row_start(i) <= k < row_start(i + 1).
+	 * Corresponding column indices are read into col(k).
+TArray<uint32_t> row_start;  Size = nrows + 1
+TArray<uint32_t> col; Size = nnz 
+
+struct Mesh {
+	TArray<Vec3> positions;
+	TArray<uint32_t> indices;
+	TArray<float> attr;
+	size_t vertex_count() const { return positions.size; }
+	size_t index_count() const { return indices.size; }
+	size_t triangle_count() const { return indices.size / 3; }
+};
+};*/
 
 void build_P1_CSRPattern(const Mesh &m, CSRPattern &P)
 {
 	/* Your implementation goes here.
 	 * Use a VTAdjacency structure (see include/matrix/adjacency.h)
 	 */
+
+	// here we use the fact that adjacency matrix is symetric. only i <= j is filled
+	N = m.index_count;
+	vta = VTAdjacency(m);
+
+
+
 }
 
 void build_P1_mass_matrix(const Mesh &m, const CSRPattern &P, CSRMatrix &M)

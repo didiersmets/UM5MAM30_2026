@@ -41,6 +41,12 @@ struct VTAdjacency {
 	struct VTri {
 		uint32_t next;
 		uint32_t prev;
+		bool is_filled = false;
+		bool filled() { // check if filled = if Vtri.filled() has already been called
+			bool was_filled = is_filled;
+			is_filled = true;
+			return was_filled;
+		}
 	};
 	TArray<uint32_t> degree;
 	TArray<uint32_t> offset;

@@ -24,14 +24,14 @@
 void inline stiffness(const Vec3d &AB, const Vec3d &AC, double *__restrict S)
 {
 	const Vec3d BC = AC - AB;
-	const Vec3d AhA = - AB + dot(AB, BC) / pow(norm(BC), 2) * BC;
-	const Vec3d BhB = - BC - dot(BC, AC) / pow(norm(AC), 2) * AC;
-	const Vec3d ChC = AC - dot(AC, AB) / pow(norm(AB), 2) * AB;
+	const Vec3d AhA = - AB + dot(AB, BC) / norm2(BC) * BC;
+	const Vec3d BhB = - BC - dot(BC, AC) / norm2(AC) * AC;
+	const Vec3d ChC = AC - dot(AC, AB) / norm2(AB) * AB;
 	double area = norm(cross(AB, AC));
-	S[0] = area / pow(norm(AhA), 2);
-	S[1] = area / pow(norm(BhB), 2);
-	S[2] = area / pow(norm(ChC), 2);
-	S[3] = area * dot(AhA, BhB) / pow(norm(AhA), 2) / pow(norm(BhB), 2);
-	S[4] = area * dot(BhB, ChC) / pow(norm(BhB), 2) / pow(norm(ChC), 2);
-	S[5] = area * dot(ChC, AhA) / pow(norm(ChC), 2) / pow(norm(AhA), 2);
+	S[0] = area / norm2(AhA);
+	S[1] = area / norm2(BhB);
+	S[2] = area / norm2(ChC);
+	S[3] = area * dot(AhA, BhB) / norm2(AhA) / norm2(BhB);
+	S[4] = area * dot(BhB, ChC) / norm2(BhB) / norm2(ChC);
+	S[5] = area * dot(ChC, AhA) / norm2(ChC) / norm2(AhA);
 }

@@ -5,8 +5,8 @@
 #include "vec3.h"
 
 struct Mesh {
-	TArray<Vec3> positions;
-	TArray<uint32_t> indices;
+	TArray<Vec3> positions;  /* Position of vertices */
+	TArray<uint32_t> indices;  /* Flatten list of vertices of each triangle */
 	TArray<float> attr;
 	size_t vertex_count() const { return positions.size; }
 	size_t index_count() const { return indices.size; }

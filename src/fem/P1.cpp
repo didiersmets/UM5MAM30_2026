@@ -12,6 +12,7 @@
 #include "mesh.h"
 #include "sparse_matrix.h"
 #include "stiffness.h"
+#include "math_utils.h"
 
 /* CSRMatrix variants */
 
@@ -20,6 +21,34 @@ void build_P1_CSRPattern(const Mesh &m, CSRPattern &P)
 	/* Your implementation goes here.
 	 * Use a VTAdjacency structure (see include/matrix/adjacency.h)
 	 */
+	
+	int n_tri = m.triangle_count();
+	VTAdjacency adj = VTAdjacency(m);
+	P.col.resize(3 * n_tri);
+	P.row_start.resize(3 * n_tri + 1);
+
+	int nnz = 0;
+
+	/* for each vertice in the mesh */
+	for (int v0 = 0; v0 < m.vertex_count(); v0++) {
+		int k0 = nnz;
+		/* for each triangle containing the vertice v */
+		for (int i = 0; i < adj.degree[v0]; i++) {
+			int v1 = MIN(
+				adj.vtri[adj.offset[v0] + i].prev,
+				adj.vtri[adj.offset[v0] + i].next
+			);
+			int v2 = MAX(
+				adj.vtri[adj.offset[v0] + i].prev,
+				adj.vtri[adj.offset[v0] + i].next
+			);
+
+			int k0 = P.row_start[v0];
+			for (int k = k0; k < nnz; k++) {
+				if (v1 < P.col[])
+			}
+		}
+	}
 }
 
 void build_P1_mass_matrix(const Mesh &m, const CSRPattern &P, CSRMatrix &M)

@@ -53,7 +53,8 @@ M = \frac{|ABC|}{12} \begin{pmatrix}
 Given an indexed surface mesh $M$, i.e. a data structure consisting mostly of 
   - an array "positions" of vertices, these are all the vertices in the mesh, listed in there "global" numbering (first listed is vertex 0, second is vertex 1, etc)
   - an array "indices" (its size is 3 times the number of triangles the mesh is made of) of integers, these describe the local to global numbering (the first three indices tell us that the first triangle connects the vertices `positions[indices[0]]`, `positions[indices[1]]` and `positions[indices[2]]`
-implement the assembly of the sparse mass and stiffness matrix for this mesh. Loop over triangles of the mesh and add the appropriate contribution (based on Task 1) at the appropriate position in the matrix.   
+
+implement the assembly of the sparse mass and stiffness matrix for this mesh. Loop over triangles of the mesh and add the appropriate contribution (based on Task 1) at the appropriate position in the matrix.
 
 
 ## Task 3
